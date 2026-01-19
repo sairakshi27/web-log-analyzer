@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Web Server Log Analyzer</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>📊 Web Server Log Analyzer</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="logfile" required>
+        <button type="submit">Analyze Logs</button>
+    </form>
+
+    {% if result %}
+    <div class="card">
+        <h2>Results</h2>
+        <p>Total Requests: {{ result.get('total_requests', 0) }}</p>
+        <p>200 OK: {{ result.get('status_200', 0) }}</p>
+        <p>404 Not Found: {{ result.get('status_404', 0) }}</p>
+        <p>500 Server Errors: {{ result.get('status_500', 0) }}</p>
+    </div>
+    {% endif %}
+
+    {% if errors %}
+    <div class="card error">
+        <h2>Errors</h2>
+        {% for e in errors %}
+            <p>Line {{ e.line }} → {{ e.error }}</p>
+        {% endfor %}
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
